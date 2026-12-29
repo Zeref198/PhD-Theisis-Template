@@ -1,0 +1,308 @@
+
+\RequirePackage{etoolbox}
+% Margins based on \thesisedition (print vs. online)
+\ifdefstring{\thesisedition}{print}{%
+	\RequirePackage[
+	top=35mm,
+	bottom=35mm,
+	inner=30mm,
+	outer=25mm,
+	]{geometry}%
+}{%
+	\ifdefstring{\thesisedition}{online}{%
+		\RequirePackage[
+		top=35mm,
+		bottom=35mm,
+		inner=27.5mm,
+		outer=27.5mm,
+		]{geometry}%
+	}{%
+		\PackageError{thesis}{Unknown \thesisedition\ value: \thesisedition}{Use 'print' or 'online' in config.tex.}%
+	}%
+}
+
+
+% Remove automatic paragraph indentation globally
+\setlength{\parindent}{0pt}
+% Redefine \indent to manually insert a fixed space (e.g., 1.5em or 15pt)
+\renewcommand{\indent}{\leavevmode\hspace*{1.5em}}
+
+
+%COLORS
+\RequirePackage{xcolor}
+\definecolor{tudgray}{RGB}{110, 110, 110}
+\definecolor{pureRed}{RGB}{255, 0, 0}
+\definecolor{tudblau}{RGB}{0, 0, 140}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{fancyhdr} %Loads the package for customizing headers and footers.
+
+% Clear all headers/footers
+\fancyhf{}
+% Only show chapter title in header (centered)
+\fancyhead[R]{\leftmark}
+% Suppress section titles in header
+\renewcommand{\sectionmark}[1]{}
+\fancyfoot[C]{\thepage}% Places the page number (\thepage) in the center of the footer.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%If chapter title is too long, the following code makes sure that there is a short version of the title which appears on the header, but not in the contents page
+% Define short title command
+\makeatletter
+\newcommand{\shorttitle}[1]{%
+	\def\@myshorttitle{#1}%
+}
+\makeatother
+% Redefine chaptermark to use short title
+\makeatletter
+\renewcommand{\chaptermark}[1]{%
+	\ifx\@myshorttitle\@undefined
+	\markboth{\thechapter \; #1}{\thechapter \; #1}%
+	\else
+	\markboth{\thechapter \; \@myshorttitle}{\thechapter \; \@myshorttitle}%
+	\fi
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newcommand{\resetheader}{\markboth{}{}}
+\makeatletter
+\let\oldlistoftables\listoftables
+\renewcommand{\listoftables}{%
+	\oldlistoftables
+	\markboth{}{}%
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%
+
+
+%setting the font
+\RequirePackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+
+%for math
+%\RequirePackage{sfmath}
+\RequirePackage{sansmathfonts} %this command fixes the accents issue
+
+% for headings
+\RequirePackage{sectsty}
+\allsectionsfont{\sffamily}
+
+\RequirePackage{natbib}
+\renewcommand{\bibsection}{%
+	\chapter*{\bibname}%
+	\markboth{\bibname}{\bibname}%
+}
+
+
+\RequirePackage{graphicx}
+\RequirePackage{float}
+
+\RequirePackage{url}
+\urlstyle{same}
+
+
+% HYPER REF
+\RequirePackage[hypertexnames=false]{hyperref}
+\ifdefstring{\thesisedition}{print}{%
+	\hypersetup{
+		colorlinks = true,
+		pdfborder={0 0 0},
+		linkcolor  = blue,
+		urlcolor   = tudblau,
+		citecolor  = blue,
+	}%
+}{%
+	\hypersetup{
+		colorlinks = false,
+		pdfborder={0 0 0},
+		linkcolor  = blue,
+		urlcolor   = tudblau,
+		citecolor  = blue,
+	}%
+}
+
+\RequirePackage{titlesec}
+
+\let\oldnewline\\ % Saves the original command
+\renewcommand{\\}{\oldnewline[10pt]} % Forces every text \\ to include 10pt of space
+
+\RequirePackage{siunitx}
+
+
+\RequirePackage{bm} % Bold in math mode
+\RequirePackage{amsmath} %extra math packages
+\RequirePackage{amsthm}
+\RequirePackage{mathtools,amssymb} %for math symbols
+\RequirePackage{physics} %for partial differential equations
+\DeclareDocumentCommand\dpdv{}{\displaystyle\partialderivative}
+\RequirePackage{multirow}
+\RequirePackage{cancel}
+\RequirePackage{scalerel} %change size of subscripts
+\RequirePackage{soul,color}
+\RequirePackage[inline]{enumitem}
+\RequirePackage{empheq}
+
+
+%tikz
+\RequirePackage{pgfplots, tikz}
+\usetikzlibrary{3d}
+\RequirePackage{tikz-3dplot}
+\pgfplotsset{compat=newest} 
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{positioning}
+\RequirePackage{circuitikz}
+
+% If you want to save time in compiling, this command makes it so that all tikz plots are saved in the cache folder; the tikzplot is recompiled only if you make changes to it
+\usepgfplotslibrary{external}
+\tikzexternalize[prefix=./cache/]
+
+
+\RequirePackage{booktabs}
+
+%cite without link
+\DeclareRobustCommand{\nolinkcite}[1]{%
+	\texorpdfstring{\protect\begin{NoHyper}\cite{#1}\protect\end{NoHyper}}{}%
+}
+
+
+
+
+
+
+
+% CUSTOM NOMENCLATURE COMMANDS
+\RequirePackage{longtable}
+
+\makeatletter
+% 1. Token registers to store the table rows
+\newtoks\nomLatinToks
+\newtoks\nomVectorToks
+\newtoks\nomDimToks
+\newtoks\nomAcroToks
+
+% 2. Internal commands to append rows (read from .aux file)
+\newcommand{\@appendLatin}[3]{%
+	\global\nomLatinToks=\expandafter{\the\nomLatinToks #1 & #2 & #3 \\ \addlinespace }%
+}
+\newcommand{\@appendVector}[3]{%
+	\global\nomVectorToks=\expandafter{\the\nomVectorToks #1 & #2 & #3 \\ \addlinespace }%
+}
+\newcommand{\@appendDim}[2]{%
+	\global\nomDimToks=\expandafter{\the\nomDimToks #1 & #2 \\ \addlinespace }%
+}
+\newcommand{\@appendAcro}[2]{%
+	\global\nomAcroToks=\expandafter{\the\nomAcroToks #1 & #2 \\ \addlinespace }%
+}
+
+% 3. User commands to be used in the body
+% (\@ifundefined prevents duplicate entries if you tag the same variable twice)
+\newcommand{\nomLatin}[3]{%
+	\@ifundefined{nom@seen@Latin@\detokenize{#1}}{%
+		\expandafter\gdef\csname nom@seen@Latin@\detokenize{#1}\endcsname{true}%
+		\protected@write\@auxout{}{\string\@appendLatin{#1}{#2}{#3}}%
+	}{}%
+}
+\newcommand{\nomVector}[3]{%
+	\@ifundefined{nom@seen@Vector@\detokenize{#1}}{%
+		\expandafter\gdef\csname nom@seen@Vector@\detokenize{#1}\endcsname{true}%
+		\protected@write\@auxout{}{\string\@appendVector{#1}{#2}{#3}}%
+	}{}%
+}
+\newcommand{\nomDim}[2]{%
+	\@ifundefined{nom@seen@Dim@\detokenize{#1}}{%
+		\expandafter\gdef\csname nom@seen@Dim@\detokenize{#1}\endcsname{true}%
+		\protected@write\@auxout{}{\string\@appendDim{#1}{#2}}%
+	}{}%
+}
+\newcommand{\nomAcro}[2]{%
+	\@ifundefined{nom@seen@Acro@\detokenize{#1}}{%
+		\expandafter\gdef\csname nom@seen@Acro@\detokenize{#1}\endcsname{true}%
+		\protected@write\@auxout{}{\string\@appendAcro{#1}{#2}}%
+	}{}%
+}
+
+% 4. Command to print the Nomenclature chapter
+\newcommand{\printnomenclature}{%
+	\clearpage
+	\begingroup
+	\pagestyle{plain}
+	\chapter*{Nomenclature}
+	\addcontentsline{toc}{chapter}{Nomenclature} % Adds to Table of Contents
+	
+	\section*{Latin and Greek Letters}
+	\begin{longtable}{@{} p{3cm} p{9cm} p{3cm} @{}}
+		\toprule[0.5pt]\toprule[0.5pt]
+		\textbf{Symbol} & \textbf{Meaning} & \textbf{Unit} \\
+		\midrule
+		\endhead
+		\the\nomLatinToks
+	\end{longtable}
+	
+	\section*{Vector and Tensor Quantities}
+	\begin{longtable}{@{} p{3cm} p{9cm} p{3cm} @{}}
+		\toprule[0.5pt]\toprule[0.5pt]
+		\textbf{Symbol} & \textbf{Meaning} & \textbf{Unit} \\
+		\midrule
+		\endhead
+		\the\nomVectorToks
+	\end{longtable}
+	
+	
+	\section*{Dimensionless Numbers}
+	\begin{longtable}{@{} p{3cm} p{12cm} @{}}
+		\toprule[0.5pt]\toprule[0.5pt]
+		\textbf{Number} & \textbf{Meaning} \\
+		\midrule
+		\endhead
+		\the\nomDimToks
+	\end{longtable}
+	
+	
+	\section*{Acronyms}
+	\begin{longtable}{@{} p{3cm} p{12cm} @{}}
+		\toprule[0.5pt]\toprule[0.5pt]
+		\textbf{Abbreviation} & \textbf{Meaning} \\
+		\midrule
+		\endhead
+		\the\nomAcroToks
+	\end{longtable}
+	
+	\clearpage
+	
+}
+\makeatother
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\RequirePackage[a-1b]{pdfx}
+
+
+
+
+
+
+
+
+
+
+
+
+

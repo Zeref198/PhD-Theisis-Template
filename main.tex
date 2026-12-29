@@ -1,0 +1,194 @@
+
+\input{config}
+
+\documentclass[12pt,a4paper,\thesisbinding]{book} 
+\usepackage{thesis} %the .sty file
+\usepackage[utf8]{inputenc}
+
+
+\begin{document}
+
+\begin{titlepage}
+	\thispagestyle{empty}
+	\vspace*{-3.2cm}
+	
+	\noindent
+	\begin{minipage}[c]{\textwidth}
+		% Replace 'tud_logo.pdf' with your actual logo file name
+		\hspace{-0.5cm}\includegraphics[height=2.8cm]{TUD_logo.eps}
+		\hfill
+		\raisebox{0.4cm}{\includegraphics[height=1.3cm]{HZDR-logo.pdf}}
+	\end{minipage}
+	
+	\vspace{0.5em}
+	
+	% Faculty and Chair rule header
+	{\color{tudgray}\hrule height 1pt}
+	\vspace{0.25em}
+
+	{
+		\fontsize{11.1}{10}\selectfont
+		\textbf{\facultyname}\;
+		\textcolor{tudgray}{\chairname}%
+	}
+	\vspace{0.2em}
+	{\color{tudgray}\hrule height 1pt}
+	
+	\vspace{3.5cm}
+	
+	% ------------------------------------------------------------------
+	% TITLE & AUTHOR
+	% ------------------------------------------------------------------
+
+	{\fontsize{22}{26}\selectfont\bfseries 
+		
+		THESIS TITLE
+		
+	\par}
+	
+	\vspace{1.0cm}
+	
+	
+	{
+		\fontsize{16}{18}\selectfont \candidatename
+	\par}
+	
+	\vspace{2.0cm}
+	
+	% ------------------------------------------------------------------
+	% DEGREE INFORMATION
+	% ------------------------------------------------------------------
+
+	{\fontsize{16}{18}\selectfont\bfseries Dissertation
+	\par}
+	
+	\vspace{0.4cm}
+	
+
+	{\fontsize{14}{16}\selectfont\textcolor{tudgray}{to achieve the academic degree}\par}
+	\vspace{0.4cm}
+	
+	
+	{
+		\fontsize{16}{18}\selectfont\bfseries\degree
+	\par}
+	
+	\vspace{\fill} % Push referee section to the bottom
+	
+	% ------------------------------------------------------------------
+	% REFEREES & DATES
+	% ------------------------------------------------------------------
+	\begin{small}
+		\noindent
+		{\fontsize{14}{16}\selectfont\textcolor{tudgray}{First referee and supervising professor}}
+		\\
+		\noindent
+		{\fontsize{16}{18}\selectfont\bfseries \firstprofessor}\\
+		
+		\noindent
+		{\fontsize{14}{16}\selectfont\textcolor{tudgray}{Second referee}}\\
+		\noindent
+		{\fontsize{16}{18}\selectfont\bfseries \secondprofessor}\\
+		
+		\noindent
+		{\fontsize{14}{16}\selectfont\textcolor{tudgray}{Supervisor}}\\
+		\noindent
+		{\fontsize{16}{18}\selectfont\bfseries \supervisor}\\
+		
+		\noindent
+		{\fontsize{14}{16}\selectfont\textcolor{tudgray}{Submitted on: \submissiondate}}\\
+		\noindent
+		{\fontsize{14}{16}\selectfont\textcolor{tudgray}{Defended on: \defencedate}}
+	\end{small}
+
+\end{titlepage}
+
+
+
+
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+
+QUOTE
+
+\end{center}
+\vspace*{\fill}
+
+
+
+\chapter*{Acknowledgements}
+\pagestyle{empty}
+%
+ACKNOWLEDGEMENT
+
+
+\thispagestyle{empty}
+
+
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\chapter*{Abstract}
+
+ABSTRACT
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\chapter*{Zusammenfassung}
+
+%SHORT TRaNSLATION
+
+ABSTRACT
+
+\pagestyle{fancy} %apply all the changes  starting from \RequirePackage{fancyhdr}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\printnomenclature
+
+\cleardoublepage
+
+\pagestyle{fancy} %apply all the changes  starting from \RequirePackage{fancyhdr}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\include{Intro/intro}
+
+\include{Middle/theory}
+%%
+\include{Conclusion/conclusions}
+
+\bibliographystyle{jfm}
+\bibliography{thesis}
+
+
+\titleformat{\chapter}[hang]
+{\normalfont\huge\bfseries}
+{\chaptertitlename\ \thechapter:}
+{0.5em}
+{}
+\appendix
+\include{Appendix/custom}
+
+
+
+
+
+
+
+
+\end{document}
